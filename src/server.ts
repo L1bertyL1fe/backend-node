@@ -1,3 +1,4 @@
+import './delete-review.js'
 import './review.js'
 import './status.js'
 import './all-bookings.js'
