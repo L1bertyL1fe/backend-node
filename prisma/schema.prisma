@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  hash     String
+  admin    Boolean   @default(false)
+  bookings Booking[]
+}
+
+model Tour {
+  id          Int       @id @default(autoincrement())
+  title       String
+  country     String
+  description String
+  image       String
+  price       Int
+  archived    Boolean   @default(false)
+  bookings    Booking[]
+}
+
+enum Status {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model Booking {
+  id     Int      @id @default(autoincrement())
+  userId Int
+  tourId Int
+  user   User     @relation(fields: [userId], references: [id])
+  tour   Tour     @relation(fields: [tourId], references: [id])
+  date   DateTime
+  price  Int
+  status Status   @default(PENDING)
+  review Review?
+
+  @@index([userId])
+}
+
+model Review {
+  id        Int     @id @default(autoincrement())
+  bookingId Int     @unique
+  booking   Booking @relation(fields: [bookingId], references: [id])
+  rating    Int
+  text      String
+}
