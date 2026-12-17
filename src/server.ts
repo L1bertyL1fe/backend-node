@@ -1,3 +1,4 @@
+import './create-tour.js'
 import './details.js'
 import './catalog.js'
 import { app } from './app.js'
