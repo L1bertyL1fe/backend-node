@@ -1,3 +1,4 @@
+import './status.js'
 import './all-bookings.js'
 import './my-bookings.js'
 import './book.js'
