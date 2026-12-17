@@ -1,3 +1,4 @@
+import './archive-tour.js'
 import './edit-tour.js'
 import './create-tour.js'
 import './details.js'
