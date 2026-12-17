@@ -1,3 +1,4 @@
+import './my-bookings.js'
 import './book.js'
 import './archive-tour.js'
 import './edit-tour.js'
