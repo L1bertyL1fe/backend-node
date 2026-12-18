@@ -12,6 +12,7 @@ test('Путь от регистрации до удаления отзыва', 
   process.env.JWT_SECRET = randomUUID()
   const sql = new DatabaseSync('prisma/'+file)
   sql.exec(readFileSync('prisma/migrations/001_init/migration.sql','utf8'))
+  sql.exec(readFileSync('prisma/migrations/002_package/migration.sql','utf8'))
   sql.close()
   const {db} = await import('./dist/db.js')
   await import('./dist/routes.js')
@@ -44,7 +45,9 @@ test('Путь от регистрации до удаления отзыва', 
   const user = await account('user@example.org')
   const admin = await account('admin@example.org')
   await db.user.update({where:{email:'admin@example.org'},data:{admin:true}})
-  const tour = {title:'Казань',country:'Россия',image:'https://example.org/a.jpg',description:'Тур',price:5000}
+  const tour = {title:'Казань',country:'Россия',image:'https://example.org/a.jpg',description:'Тур',price:5000,hotel:'Hotel',stars:4,nights:3,meal:'half',flight:true,adults:2}
+  for(const bad of [{stars:6},{nights:0},{meal:'bad'},{hotel:' '},{flight:1},{adults:0}])
+    await call('POST','/tours',400,admin,{...tour,...bad})
   await call('POST','/tours',401,'',tour)
   await call('POST','/tours',403,user,tour)
   await call('POST','/tours',201,admin,tour)
@@ -72,3 +75,4 @@ test('Путь от регистрации до удаления отзыва', 
   await call('GET','/tours/1',404)
   assert.equal((await call('GET','/bookings',200,user)).length,1)
 })
+

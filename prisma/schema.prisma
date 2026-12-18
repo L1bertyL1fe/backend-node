@@ -16,6 +16,12 @@ model User {
 }
 
 model Tour {
+  hotel       String    @default("")
+  stars       Int       @default(3)
+  nights      Int       @default(1)
+  meal        String    @default("none")
+  flight      Boolean   @default(false)
+  adults      Int       @default(2)
   id          Int       @id @default(autoincrement())
   title       String
   country     String
